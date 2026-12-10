@@ -45,7 +45,7 @@ dns:
     - 119.29.29.29
   fallback:
     - https://1.1.1.1/dns-query
-    - https://dns.google/dns-query
+    - https://8.8.8.8/dns-query
     - tls://8.8.8.8:853
   fallback-filter:
     geoip: true
