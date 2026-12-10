@@ -4,31 +4,52 @@ port: 7890
 socks-port: 7891
 mixed-port: 7893
 ipv6: true
-global-client-fingerprint: random
+unified-delay: true
+tcp-concurrent: true
+global-client-fingerprint: chrome
+
 sniffer:
   enable: true
   force-dns-mapping: true
   parse-pure-ip: true
+  sniff:
+    HTTP:
+      ports: [80, 8080-8880]
+      override-destination: true
+    TLS:
+      ports: [443, 8443]
+    QUIC:
+      ports: [443, 8443]
+
 profile:
   store-selected: true
 
 dns:
   enable: true
   ipv6: true
-  enhanced-mode: fake-ip
-  fake-ip-range: 198.18.0.1/16
+  enhanced-mode: redir-host
   listen: 0.0.0.0:7874
+  cache-algorithm: arc
+  respect-rules: true
+  default-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+  proxy-server-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+  direct-nameserver:
+    - 180.184.1.1
+    - 119.29.29.29
   nameserver:
-  - 180.184.1.1
-  - 119.29.29.29
+    - 180.184.1.1
+    - 119.29.29.29
   fallback:
-  - 1.1.1.1
-  - 8.8.8.8
-  - 9.9.9.9
-  - tcp://1.1.1.1
-  - tcp://8.8.8.8
-  - tcp://9.9.9.9
-  - tls://1.1.1.1:853
-  - https://1.1.1.1/dns-query
-  fake-ip-filter:
-  - "*.msftconnecttest.com"
+    - https://1.1.1.1/dns-query
+    - https://dns.google/dns-query
+    - tls://8.8.8.8:853
+  fallback-filter:
+    geoip: true
+    geoip-code: CN
+    ipcidr:
+      - 240.0.0.0/4
+      - 0.0.0.0/32
