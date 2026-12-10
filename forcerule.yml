@@ -9,6 +9,7 @@ tcp-concurrent: true
 global-client-fingerprint: chrome
 
 sniffer:
+  skip-domain: ["Mijia Cloud"]
   enable: true
   force-dns-mapping: true
   parse-pure-ip: true
